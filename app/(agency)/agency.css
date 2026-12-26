@@ -323,7 +323,21 @@ body:has(.lead[data-live]) .ai-lede .text-link{display:flex;justify-content:cent
 .svc[data-live] .svc-panel{grid-column:2;grid-row:1/span 5;align-self:start;padding:34px 0 40px;animation:svc-in .35s ease both}
 .svc[data-live] .svc-arrow{display:none}
 }
-@keyframes svc-in{from{opacity:0;transform:translateY(10px)}}
+@keyframes svc-in{from{opacity:0;transform:translateY(calc(var(--svc-dir,1)*26px))}}
+@keyframes svc-device-in{from{opacity:0;transform:translateY(calc(var(--svc-dir,1)*40px)) rotateY(-24deg) rotateX(8deg)}}
+/* The detail follows the choice in: from below when moving down the list, from above when moving up. Its parts arrive one after another. */
+.svc{position:relative}
+.svc[data-dir="-1"]{--svc-dir:-1}
+.svc[data-live] .svc-panel{animation:none}
+.svc[data-live] .svc-panel>*{animation:svc-in .5s cubic-bezier(.2,.7,.2,1) both}
+.svc[data-live] .svc-panel>:nth-child(2){animation-delay:.07s}
+.svc[data-live] .svc-panel>:nth-child(3){animation-delay:.12s}
+.svc[data-live] .svc-panel>:nth-child(4){animation-delay:.17s}
+.svc[data-live] .svc-panel>:nth-child(n+5){animation-delay:.22s}
+.svc[data-live] .svc-device{animation:svc-device-in .65s cubic-bezier(.2,.7,.2,1) both}
+.svc-mark{position:absolute;left:0;width:4px;border-radius:2px;background:var(--accent);clip-path:inset(24% 0 round 2px);transition:top .45s cubic-bezier(.2,.7,.2,1),height .45s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.svc[data-live] .svc-name{transition:color .25s,padding .45s cubic-bezier(.2,.7,.2,1)}
+@media(prefers-reduced-motion:reduce){.svc[data-live] .svc-panel>*,.svc[data-live] .svc-device{animation:none}.svc-mark,.svc[data-live] .svc-name{transition:none}}
 @media(max-width:600px){.svc-name{padding:16px 0}.svc-panel .svc-lead{font-size:19px}}
 @media(prefers-reduced-motion:reduce){.svc[data-live] .svc-panel{animation:none}.svc-name,.svc-title,.svc-arrow,.svc-device{transition:none}}
 /* The work pages: the plain list of projects, and one project. */
