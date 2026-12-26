@@ -274,7 +274,9 @@ html{scroll-padding-top:calc(var(--bar-h) + 20px)}
 .lead-stage[data-gl] .lead-frame{opacity:0}
 .lead[data-live]{height:calc(100svh - var(--bar-h) + 450vh)}
 body:has(.lead-stage[data-gl]) .ai-flow{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
-.lead[data-live] .lead-stage{position:sticky;top:var(--bar-h);height:calc(100svh - var(--bar-h));overflow:hidden}
+/* The stage is the small viewport tall. When a phone hides its address bar the window grows, so the section behind is dark: the band carries on to the bottom. */
+.lead[data-live]{background:var(--ink)}
+.lead[data-live] .lead-stage{position:sticky;top:var(--bar-h);height:calc(100svh - var(--bar-h));overflow:hidden;background:var(--white)}
 .lead[data-live] .lead-band{display:block;position:absolute;inset:var(--bandtop,55%) 0 0;background:var(--ink)}
 .lead[data-live] .lead-text{position:relative;opacity:var(--fade,1)}
 .lead[data-live] .lead-lower{display:contents}
