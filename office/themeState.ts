@@ -36,9 +36,13 @@ function applyToPage(mode: ThemeMode): void {
 /**
  * Puts the theme on <html> while the office is on screen, and takes it off when the visitor leaves for another page
  * (the layout is shared, so a client-side navigation would otherwise carry light mode with it). Returns the undo.
+ * The office always opens dark, whatever was stored or the system prefers: its light comes on once the visitor is
+ * inside (light/lightState.ts).
  */
 export function showThemeOnPage(): () => void {
-  applyToPage(getTheme());
+  current = "dark";
+  applyToPage("dark");
+  listeners.forEach((l) => l());
   return () => {
     delete document.documentElement.dataset.theme;
   };

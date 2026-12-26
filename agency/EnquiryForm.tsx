@@ -18,7 +18,7 @@ export default function EnquiryForm() {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name: data.get("name"), email: data.get("email"),
-          subject: `KS enquiry: ${data.get("help") || "Let’s talk"}`,
+          subject: `KS Agency enquiry: ${data.get("help") || "Let’s talk"}`,
           message: `${data.get("business") ? `Business: ${data.get("business")}\n\n` : ""}${data.get("message")}`,
         }),
       });
@@ -26,10 +26,10 @@ export default function EnquiryForm() {
     } catch { setStatus("error"); }
   }
 
-  if (status === "sent") return <div className="enquiry-sent" role="status"><h3>Thanks for getting in touch.</h3><p>Your enquiry has been sent to Kasper. We’ll reply to the email address you provided.</p><button className="button button-light" onClick={() => setStatus("idle")}>Send another enquiry</button></div>;
+  if (status === "sent") return <div className="enquiry-sent" role="status"><h3>Thanks for getting in touch.</h3><p>Your enquiry is with us. We’ll reply to the email address you provided.</p><button className="button button-light" onClick={() => setStatus("idle")}>Send another enquiry</button></div>;
 
   return <form className="enquiry-form" onSubmit={submit}>
-    <p className="form-fallback">Prefer email? <a href={`mailto:${CONTACT_EMAIL}`}>Contact Kasper directly</a>.</p>
+    <p className="form-fallback">Prefer email? <a href={`mailto:${CONTACT_EMAIL}`}>Email us directly</a>.</p>
     <fieldset disabled={!ready || status === "sending"}>
       <legend className="sr-only">Tell us about your business</legend>
       <div className="form-pair">

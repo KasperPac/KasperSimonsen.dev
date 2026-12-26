@@ -1,13 +1,18 @@
-/** A lightweight doorway into the separate interactive portfolio. */
+/**
+ * The way into the portfolio. Two doors: the interactive office, or the same projects as a plain page.
+ * The drawing is decoration; the two links are the controls.
+ */
 export default function OfficeInvitation() {
   return (
-    <section id="the-office" className="office-section" aria-labelledby="office-title">
-      <a className="wrap office-visit" href="/office" aria-labelledby="office-action" aria-describedby="office-description">
+    <section id="work" className="office-section" aria-labelledby="office-title">
+      <div className="wrap office-visit">
         <div className="office-invitation-copy">
-          <p className="section-label">The interactive portfolio</p>
-          <h2 id="office-title">The door’s open.</h2>
-          <p id="office-description">Fancy a look around? Step inside Kasper’s interactive office and explore the projects on the record player.</p>
-          <span className="button" id="office-action">Step into the office <span aria-hidden="true">↗</span></span>
+          <h2 id="office-title">Have a look<br />at the work.</h2>
+          <p>Websites, apps and business tools we’ve built, and what each one was for. Take the fun route through our interactive office and pull a project out of the record crate. Or skip the tour and read them as a plain list.</p>
+          <div className="office-actions">
+            <a className="button" href="/office">Step into the office <span aria-hidden="true">↗</span></a>
+            <a className="text-link" href="/agency/work">Just show me the list <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
 
         <div className="office-drawing" aria-hidden="true">
@@ -33,7 +38,7 @@ export default function OfficeInvitation() {
             </div>
           </div>
         </div>
-      </a>
+      </div>
     </section>
   );
 }

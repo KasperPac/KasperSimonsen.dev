@@ -7,16 +7,15 @@ test("agency is readable, routes visitors to services, and keeps industrial work
   page.on("request", request => { if (/\.(glb|gltf)(?:\?|$)/.test(request.url())) modelRequests.push(request.url()); });
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/agency");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Built aroundyour business.");
+  await expect(page.getByRole("heading", { level: 1, name: "Our website needs to work better." })).toBeVisible();
   await expect(page.getByRole("button", { name: "Send enquiry", exact: true })).toBeEnabled();
-  await expect(page.locator("#services article")).toHaveCount(4);
-  await expect(page.locator("canvas")).toHaveCount(0);
+  await expect(page.locator("#services .svc-name")).toHaveCount(4);
+  // One canvas, for the hero's devices, and one small model file. The office itself is not loaded here.
+  await expect(page.locator("canvas")).toHaveCount(1);
   await expect(page.locator('#services')).not.toContainText("Industrial automation");
   await expect(page.getByRole("link", { name: "Industrial automation" })).toHaveAttribute("href", "/services/industrial-automation");
-  await page.locator("#services summary").first().click();
-  await expect(page.locator("#services details").first()).toHaveAttribute("open", "");
-  await expect(page.locator("#services details").first()).toContainText("Booking tools");
-  await page.locator("#services summary").first().click();
+  await expect(page.locator("#services .svc-panel:visible")).toContainText("Booking tools");
+  await page.getByRole("button", { name: "AI & automation" }).click();
   await expect(page.locator("#services")).toContainText("Talk about AI & automation");
   const missingAnchors = await page.locator('a[href^="#"]').evaluateAll(links => links.map(link => link.getAttribute("href")!.slice(1)).filter(id => !document.getElementById(id)));
   expect(missingAnchors).toEqual([]);
@@ -24,24 +23,26 @@ test("agency is readable, routes visitors to services, and keeps industrial work
   await page.evaluate(() => { if (document.activeElement instanceof HTMLElement) document.activeElement.blur(); window.scrollTo({ top: 0, behavior: "instant" }); });
   await page.screenshot({ path: "test-results/agency-desktop-top.png" });
   await page.screenshot({ path: "test-results/agency-desktop.png", fullPage: true });
-  expect(modelRequests).toEqual([]);
+  expect(modelRequests.map(url => new URL(url).pathname)).toEqual(["/models/devices.glb"]);
   expect(errors).toEqual([]);
 });
 
 test("the chosen design: real work up top, a sketch per service, the example as a sequence, one accent", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/agency");
-  const work = page.locator(".hero-work");
-  await expect(work).toContainText("One of ours.");
-  await expect(work.locator("figcaption")).toHaveText("Manuva Manufacturing software and its website");
-  // One project in both frames: the browser image is described, the phone repeats it and stays silent.
-  await expect(work.getByRole("img")).toHaveCount(1);
-  await expect(work.getByRole("img")).toHaveAttribute("alt", /^The Manuva home page/);
-  await expect(work.locator(".work-phone img")).toHaveAttribute("alt", "");
-  await expect(work.locator(".work-browser img")).toHaveAttribute("src", /manuva-end-desktop/);
-  await expect(work.locator(".work-phone img")).toHaveAttribute("src", /manuva-end-phone/);
-  await expect(page.locator("#services h2")).toHaveText("What needs to work better?");
-  await expect(page.locator("#services .service svg")).toHaveCount(4);
+  // The hero: five answers, one pill each, and a screen for each. Only the current screen is exposed.
+  const hero = page.locator(".lead");
+  await expect(hero.getByRole("group", { name: "What needs to work better" }).getByRole("button")).toHaveCount(5);
+  await expect(hero.locator(".lead-screen[data-on]")).toHaveCount(1);
+  await hero.getByRole("button", { name: "Our quoting" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Our quoting needs to work better." })).toBeVisible();
+  await expect(hero.locator(".lead-cap")).toHaveText("Pac HubQuotes and job documents in one register");
+  await expect(hero.locator(".lead-screen[data-on] img")).toHaveAttribute("src", /pac-hub-documents/);
+  await expect(hero.locator(".lead-cta")).toHaveText(/Talk about AI & automation/);
+  // The stage fills the screen under the header at rest; the device is cut off by its bottom edge on purpose.
+  expect(await hero.locator(".lead-stage").evaluate(stage => { const box = stage.getBoundingClientRect(); return box.top >= 0 && box.bottom <= innerHeight + 1; })).toBe(true);
+  await expect(page.locator("#services h2")).toHaveText("Services we offer");
+  await expect(page.locator("#services .svc-device")).toHaveCount(4);
   await expect(page.locator("#ai-agents ol > li")).toHaveCount(3);
   await expect(page.locator("#ai-agents ol > li").first()).toContainText("An enquiry arrives");
   // Each step shows an example screen. They are pictures: hidden from assistive technology, with the
@@ -50,21 +51,17 @@ test("the chosen design: real work up top, a sketch per service, the example as 
   await expect(page.locator("#ai-agents ol > li").nth(1)).toContainText("prepares a draft response");
   await expect(page.getByRole("button", { name: "Approve and send" })).toHaveCount(0);
   await expect(page.locator("#ai-agents")).toContainText("One example.");
-  await expect(page.locator("#small-business li")).toHaveCount(5);
-  // Handwriting is kept to two notes: the hero and the door.
-  await expect(page.locator(".hero-work-note, .office-door-note")).toHaveCount(2);
+  // Handwriting is kept to one note: the door.
+  await expect(page.locator(".office-door-note")).toHaveCount(1);
   await expect(page.getByText("Start with a conversation.")).toHaveCount(0);
   // One accent: the main contact button of a section and the form's send button share it. The header button does not.
   const background = (selector: string) => page.locator(selector).first().evaluate(element => getComputedStyle(element).backgroundColor);
-  const accent = await background(".hero-actions .button");
-  expect(await background("#small-business .button")).toBe(accent);
+  const accent = await background(".lead-cta");
   expect(await background('.enquiry-form button[type="submit"]')).toBe(accent);
   expect(await background(".nav-contact")).not.toBe(accent);
-  expect(await background("#the-office .button")).not.toBe(accent);
-  // Each section's name sits on a strip of the accent, in ink, on light and dark bands alike.
-  const labels = await page.locator(".section-label").evaluateAll(elements => elements.map(element => { const style = getComputedStyle(element); return { background: style.backgroundColor, color: style.color }; }));
-  expect(labels).toHaveLength(7);
-  expect(labels).toEqual(Array(7).fill({ background: accent, color: "rgb(23, 43, 54)" }));
+  expect(await background("#work .button")).not.toBe(accent);
+  // The sections have no label above their headings.
+  await expect(page.locator(".section-label")).toHaveCount(0);
 });
 
 test("enquiry validates, retains input on failure, and reports confirmed success", async ({ page }) => {
@@ -88,8 +85,8 @@ test("enquiry validates, retains input on failure, and reports confirmed success
   await expect(page.getByLabel("A little about what you need")).toHaveValue("An agent to help prepare customer enquiries for review.");
   succeed = true;
   await submit.click();
-  await expect(page.getByRole("status")).toContainText("Your enquiry has been sent");
-  expect(payload).toEqual({ name: "Agency preview test", email: "preview@example.com", subject: "KS enquiry: AI agents & automation", message: "Business: Test business\n\nAn agent to help prepare customer enquiries for review." });
+  await expect(page.getByRole("status")).toContainText("Your enquiry is with us");
+  expect(payload).toEqual({ name: "Agency preview test", email: "preview@example.com", subject: "KS Agency enquiry: AI agents & automation", message: "Business: Test business\n\nAn agent to help prepare customer enquiries for review." });
 });
 
 test("phone navigation and content fit narrow screens", async ({ page }) => {
@@ -97,8 +94,8 @@ test("phone navigation and content fit narrow screens", async ({ page }) => {
   await page.goto("/agency");
   await page.getByText("Menu", { exact: true }).click();
   await expect(page.getByRole("navigation", { name: "Mobile navigation" })).toBeVisible();
-  await page.getByRole("navigation", { name: "Mobile navigation" }).getByRole("link", { name: "Who we help" }).click();
-  await expect(page).toHaveURL(/#who-we-help$/);
+  await page.getByRole("navigation", { name: "Mobile navigation" }).getByRole("link", { name: "Our work" }).click();
+  await expect(page).toHaveURL(/#work$/);
   await page.getByText("Menu", { exact: true }).click();
   await page.goto("/agency");
   await expect(page.getByRole("button", { name: "Send enquiry", exact: true })).toBeEnabled();
@@ -110,16 +107,15 @@ test("phone navigation and content fit narrow screens", async ({ page }) => {
   }
 });
 
-test("services, business types and direct contact work without JavaScript", async ({ browser }) => {
+test("services and direct contact work without JavaScript", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
   await page.goto("http://localhost:3010/agency");
   await expect(page.getByRole("heading", { name: "Digital support", exact: true })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Local & service businesses" })).toBeVisible();
   await expect(page.locator(".enquiry-form input").first()).toBeDisabled();
-  await expect(page.getByRole("link", { name: "Contact Kasper directly" })).toHaveAttribute("href", "mailto:hello@kaspersimonsen.dev");
+  await expect(page.getByRole("link", { name: "Email us directly" })).toHaveAttribute("href", "mailto:hello@kaspersimonsen.dev");
   await expect(page.locator('.contact-copy a[href^="mailto:"]')).toHaveAttribute("href", "mailto:hello@kaspersimonsen.dev");
-  await page.locator("#services summary").first().click();
-  await expect(page.locator("#services details").first()).toHaveAttribute("open", "");
+  // Without JavaScript every service is open.
+  await expect(page.locator("#services .svc-panel:visible")).toHaveCount(4);
   await context.close();
 });

@@ -93,17 +93,12 @@ describe("THEME_INIT_SCRIPT (runs before first paint)", () => {
     new Function(THEME_INIT_SCRIPT)();
     return root.dataset.theme;
   };
-  it("sets the system theme on a first visit", () => {
-    expect(run({ prefersLight: true })).toBe("light");
+  it("always starts the office dark, whatever is stored or the system prefers", () => {
+    expect(run({ prefersLight: true })).toBe("dark");
     expect(run({ prefersLight: false })).toBe("dark");
-  });
-  it("sets the stored choice over the system", () => {
-    expect(run({ stored: "dark", prefersLight: true })).toBe("dark");
-    expect(run({ stored: "light", prefersLight: false })).toBe("light");
-  });
-  it("falls back to the system on a bad stored value or blocked storage", () => {
-    expect(run({ stored: "blue", prefersLight: true })).toBe("light");
-    expect(run({ blocked: true, prefersLight: true })).toBe("light");
+    expect(run({ stored: "light", prefersLight: true })).toBe("dark");
+    expect(run({ stored: "blue", prefersLight: true })).toBe("dark");
+    expect(run({ blocked: true, prefersLight: true })).toBe("dark");
   });
   it("sets nothing on any page but /office, whatever is stored or set", () => {
     for (const path of ["/", "/portfolio", "/portfolio/some-project", "/contact", "/services/web", "/officer", "/office/x"]) {
@@ -111,23 +106,20 @@ describe("THEME_INIT_SCRIPT (runs before first paint)", () => {
     }
   });
   it("sets the theme on /office with a trailing slash too", () => {
-    expect(run({ stored: "light", prefersLight: false }, "/office/")).toBe("light");
+    expect(run({ stored: "light", prefersLight: false }, "/office/")).toBe("dark");
   });
 });
 
 describe("showThemeOnPage (client-side navigation shares the layout)", () => {
-  it("puts the theme on the page while the office is shown and takes it off on leaving", () => {
-    const { root } = browser({ stored: "light", prefersLight: false });
-    const leave = showThemeOnPage();
-    expect(root.dataset.theme).toBe("light");
-    leave();
-    expect(root.dataset.theme).toBeUndefined();
-  });
-  it("follows the system when nothing is stored", () => {
-    const { root } = browser({ prefersLight: true });
-    const leave = showThemeOnPage();
-    expect(root.dataset.theme).toBe("light");
-    leave();
-    expect(root.dataset.theme).toBeUndefined();
+  it("opens the office dark, whatever is stored or the system prefers, and takes the theme off on leaving", () => {
+    for (const opts of [{ stored: "light", prefersLight: false }, { prefersLight: true }, { prefersLight: false }] as const) {
+      const { root } = browser(opts);
+      resetThemeState();
+      const leave = showThemeOnPage();
+      expect(root.dataset.theme).toBe("dark");
+      expect(getTheme()).toBe("dark");
+      leave();
+      expect(root.dataset.theme).toBeUndefined();
+    }
   });
 });
