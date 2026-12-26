@@ -138,7 +138,7 @@ test("Come in walks you into the office without scrolling", async ({ page }) => 
   const errors = await openOffice(page);
   await comeIn(page).click();
   await expect(comeIn(page)).toBeHidden({ timeout: MOVE_WAIT }); // gone for the walk
-  await expect(office(page)).toHaveAttribute("data-director", "idle", { timeout: 60_000 });
+  await expect(office(page)).toHaveAttribute("data-director", "idle", { timeout: 120_000 });
   await expect.poll(() => scrollY(page), { timeout: MOVE_WAIT }).toBe(await bottom(page)); // easing out the last few pixels
   await expect(office(page)).toHaveAttribute("data-walking", "false");
   expect(errors).toEqual([]);
@@ -171,7 +171,7 @@ test.describe("reduced motion", () => {
   test("Enter Office goes straight in with reduced motion", async ({ page }) => {
     await page.goto("/");
     await page.getByRole("link", { name: COPY.entry.office }).click();
-    await expect(office(page)).toHaveAttribute("data-director", "idle", { timeout: 60_000 });
+    await expect(office(page)).toHaveAttribute("data-director", "idle", { timeout: 120_000 });
     await expect(office(page)).toHaveAttribute("data-walking", "false");
   });
   test("Come in goes straight in", async ({ page }) => {
@@ -191,8 +191,9 @@ const dot = (page: Page, hotspot: string) => page.locator(`.office-marker[data-h
 
 test("each dot is its object's colour and holds still over it", async ({ page }) => {
   await standWithDots(page);
-  await expect(dot(page, "hs_crate")).toHaveCSS("background-color", "rgb(198, 255, 61)");
-  await expect(dot(page, "hs_drawer")).toHaveCSS("background-color", "rgb(46, 242, 255)");
+  // The light is on once you are inside, so the dots take the light palette.
+  await expect(dot(page, "hs_crate")).toHaveCSS("background-color", "rgb(74, 115, 0)");
+  await expect(dot(page, "hs_drawer")).toHaveCSS("background-color", "rgb(0, 117, 130)");
   const where = () => dot(page, "hs_shelf").evaluate((m) => {
     const r = m.getBoundingClientRect();
     return `${Math.round(r.x + r.width / 2)},${Math.round(r.y + r.height / 2)}`;

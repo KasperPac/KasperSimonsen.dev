@@ -7,7 +7,7 @@ import Tick from "./Tick";
  * the "buttons" are plain text that cannot take focus.
  */
 
-function EnquiryScreen() {
+export function EnquiryScreen() {
   const { initials, from, meta, status, message } = aiExample.enquiry;
   return (
     <div className="agent-screen" aria-hidden="true">
@@ -21,7 +21,7 @@ function EnquiryScreen() {
   );
 }
 
-function AgentScreen() {
+export function AgentScreen() {
   const { title, meta, checks } = aiExample.agent;
   return (
     <div className="agent-screen" aria-hidden="true">

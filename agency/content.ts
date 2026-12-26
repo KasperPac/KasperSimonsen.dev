@@ -1,28 +1,101 @@
-/** First agency draft. The business name is intentionally provisional. */
+/** The agency is KS Agency (Kasper, 26 December 2026). His own name does not appear on the page. */
 
 /**
- * The work shown at the top of the page: the Manuva home page, in a browser frame and on a phone.
- * Kasper asked for it on 12 November 2026 ("a bit more colorful and impressive"), in both frames.
+ * The hero asks one thing: what needs to work better? Each answer shows a screen as proof, and the hero
+ * cycles through them. Kasper chose the answers, their order and the screens on 26 December 2026, and said
+ * better screenshots would follow.
  *
- * Both images are captures of the public site (manuva.app) taken that day, at 1920 x 1080 and 390 x 844.
- * They show the last scene of its scroll animation, which he asked for: feet up, the logo on the wall and
- * the lime highlight. The highlighted word rotates on the live site; both were taken on "making".
- *
- * If Marianne's Hair is shown again, describe it as a salon website and custom booking platform, not only
- * a website (Kasper's instruction the same day).
+ * Marianne's Hair is described as a booking platform, not only a website (his instruction of 12 November).
+ * The Pac Hub image is blurred (customer, job and people) and must stay that way.
+ * "Our admin" and "Our processes" have no real job to show yet, so their screens are drawn examples and
+ * their captions say so.
  */
-export const heroWork = {
-  note: "One of ours.",
-  name: "Manuva",
-  detail: "Manufacturing software and its website",
-  browser: {
-    src: "/agency/manuva-end-desktop.jpg",
-    width: 1920,
-    height: 1080,
-    alt: "The Manuva home page: a clay figure leaning back at his desk with his feet up and a mug in his hands, the Manuva logo on the wall behind him, and the headline Less chaos. More making.",
-  },
+export const heroAnswers = [
+  { id: "website", pick: "Our website", cta: "Talk about websites", name: "Manuva", detail: "The website, on desktop and phone" },
+  { id: "app", pick: "Our app", cta: "Talk about apps", name: "Marianne’s Hair", detail: "Salon booking platform" },
+  { id: "quoting", pick: "Our quoting", cta: "Talk about AI & automation", name: "Pac Hub", detail: "Quotes and job documents in one register" },
+  { id: "admin", pick: "Our admin", cta: "Talk about automation", name: "A morning of admin, done", detail: "A made-up example of a client’s admin app" },
+  { id: "processes", pick: "Our processes", cta: "Talk about workflows", name: "A job tracker built around the work", detail: "A made-up example of a client’s process app" },
+] as const;
+
+export type HeroAnswerId = (typeof heroAnswers)[number]["id"];
+
+/** Captures of the public Manuva site (12 November 2026), and two screens Kasper supplied on 26 December 2026. */
+export const heroImages = {
+  siteDesktop: { src: "/agency/manuva-end-desktop.jpg", width: 1920, height: 1080, alt: "The Manuva home page: a clay figure leaning back at his desk with his feet up and a mug in his hands, the Manuva logo on the wall behind him, and the headline Less chaos. More making." },
   // The same page on a phone. Decorative beside the browser image, so it carries no alt text.
-  phone: { src: "/agency/manuva-end-phone.jpg", width: 1170, height: 2532 },
+  sitePhone: { src: "/agency/manuva-end-phone.jpg", width: 1170, height: 2532, alt: "" },
+  booking: { src: "/agency/mh-booking-phone.jpg", width: 1080, height: 2238, alt: "The new booking screen in the Marianne’s Hair booking platform, with fields for the client, service, stylist, date and time" },
+  register: { src: "/agency/pac-hub-documents.jpg", width: 1905, height: 1061, alt: "Pac Hub’s document register for a job, listing its quotes, safety documents and their revision history" },
+} as const;
+
+/**
+ * The drawn example for "Our admin": the morning page of an office app of the kind we build for a client,
+ * listing what ran by itself before anyone sat down. Made up throughout: the client, the person, the
+ * records and the counts.
+ */
+export const heroAdmin = {
+  client: "Fern & Hill",
+  mark: "FH",
+  app: "Office",
+  nav: ["Today", "Enquiries", "Quotes", "Invoices", "Reminders", "Automations"],
+  page: "Today",
+  user: { name: "Sam R.", initials: "SR" },
+  date: "Monday 8 March",
+  title: "Good morning, Sam",
+  status: "5 done for you",
+  stats: [
+    { label: "New enquiries", value: "3" },
+    { label: "Quotes sent", value: "2" },
+    { label: "Invoices raised", value: "4" },
+    { label: "Reminders sent", value: "1" },
+  ],
+  heading: "Done before 9 am, with nobody typing",
+  columns: ["Time", "What happened", "Record", "Status"],
+  rows: [
+    { time: "6:02 am", task: "New enquiry added to the job list", record: "J-1051" },
+    { time: "6:03 am", task: "Quote sent from the price list", record: "Q-2087" },
+    { time: "7:15 am", task: "Invoice raised from the finished job", record: "INV-3310" },
+    { time: "7:30 am", task: "Reminder sent for the overdue invoice", record: "INV-3298" },
+    { time: "8:00 am", task: "Today’s jobs sent to the team", record: "6 jobs" },
+  ],
+  done: "Done",
+} as const;
+
+/**
+ * The drawn example for "Our processes": a job tracker of the kind we build for a client, open on one job's
+ * timeline. Made up throughout: the client, the job, the people and the figures. Starts and lengths are in
+ * weeks; a length of 0 is a milestone; progress is the share of an in-progress task that is done.
+ */
+export const heroPlan = {
+  client: "Harbour & Pine",
+  mark: "HP",
+  app: "Job tracker",
+  nav: ["Dashboard", "Jobs", "Schedule", "Quotes", "Invoices", "Team"],
+  page: "Jobs",
+  user: { name: "Alex K.", initials: "AK" },
+  job: "J-1042",
+  title: "Shop fit-out, 14 King St",
+  status: "On site",
+  facts: [
+    { label: "Due", value: "23 Apr" },
+    { label: "Budget used", value: "62%" },
+    { label: "Crew", value: "4 people" },
+  ],
+  tabs: ["Overview", "Timeline", "Tasks", "Files", "Invoices"],
+  tab: "Timeline",
+  weeks: ["1 Mar", "8 Mar", "15 Mar", "22 Mar", "29 Mar", "5 Apr", "12 Apr", "19 Apr"],
+  today: 3.8,
+  tasks: [
+    { name: "Measure and quote", who: "AK", start: 0, length: 1, state: "done", progress: 1 },
+    { name: "Design sign-off", who: "JT", start: 1, length: 1, state: "done", progress: 1 },
+    { name: "Order materials", who: "AK", start: 1.5, length: 1.5, state: "done", progress: 1 },
+    { name: "Strip out", who: "SM", start: 3, length: 1, state: "active", progress: 0.8 },
+    { name: "Electrical and plumbing", who: "RD", start: 3.5, length: 1.5, state: "active", progress: 0.25 },
+    { name: "Joinery install", who: "SM", start: 5, length: 1.5, state: "next", progress: 0 },
+    { name: "Painting", who: "JT", start: 6.25, length: 1, state: "next", progress: 0 },
+    { name: "Handover", who: "AK", start: 7.5, length: 0, state: "next", progress: 0 },
+  ],
 } as const;
 
 export const services = [
@@ -75,6 +148,11 @@ export const aiExample = {
   agent: {
     title: "Your agent",
     meta: "Working through it",
+    /** For the version that plays on scroll: before the first step, and after the last. */
+    starting: "Starting up",
+    finished: "Draft ready",
+    /** What each step says while it is running, in the order of the checks. */
+    doing: ["Fetching your price list", "Looking for similar jobs", "Checking the calendar for March", "Checking what’s missing", "Drafting a reply"],
     checks: [
       { text: "Found your price list", done: true },
       { text: "Found two similar jobs", done: true },
@@ -89,6 +167,21 @@ export const aiExample = {
     status: "Waiting for you",
     message: "Thanks Jess. To quote properly we need the room sizes and a few photos. Can you send them through? We can start from 9 March.",
     actions: ["Edit", "Approve and send"],
+  },
+  /** The made-up mail client the reply is typed into at the end of the scroll. */
+  mail: {
+    inbox: "Enquiries",
+    app: "Mail",
+    folders: ["Inbox", "Drafts", "Sent", "Archive"],
+    folder: "Drafts",
+    sentFolder: "Sent",
+    badge: "Drafted by your agent",
+    sentBadge: "Approved by you",
+    sent: "Sent to Jess R. at 9:14 am",
+    subject: "Re: Quote to repaint a two bedroom unit",
+    to: "To",
+    from: "From",
+    sender: "You",
   },
   note: "One example. We design the workflow around your business.",
 } as const;
@@ -112,17 +205,3 @@ export const aiCapabilities = [
 // Use the generic credential name; do not imply company partner status or an independently verified badge.
 export const aiCredential = "Claude Certified Architect";
 
-export const supportStarts = [
-  "Fix or improve the website you already have",
-  "Make booking and enquiries easier",
-  "Connect tools that don’t talk to each other",
-  "Get practical advice before you invest",
-  "Keep improving as your business grows",
-] as const;
-
-export const sectors = [
-  { name: "Local & service businesses", examples: "Salons, studios and appointment-based businesses", need: "Help customers find your services, check the details and book or enquire." },
-  { name: "Trades & field services", examples: "Trade businesses, contractors and service teams", need: "Bring job enquiries, quoting and information for your team into a clearer process." },
-  { name: "Professional services", examples: "Consultants, specialist practices and small firms", need: "Explain your expertise and make client enquiries, documents and follow-ups easier to manage." },
-  { name: "Product & operations teams", examples: "Makers, retailers and growing businesses", need: "Connect product information, stock and day-to-day work as the business grows." },
-] as const;

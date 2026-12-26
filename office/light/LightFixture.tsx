@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, type RefObject } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import {
+  BoxGeometry,
   CircleGeometry,
   Color,
   DoubleSide,
@@ -18,16 +19,26 @@ import { LineMaterial } from "three/addons/lines/LineMaterial.js";
 import type { DirectorState } from "../director/director";
 import { palettes, theme } from "../theme";
 import { useTheme } from "../themeState";
-import { flickerElapsedMs, useLight } from "./lightState";
+import { beginVisit, flickerElapsedMs, setInside, useLight } from "./lightState";
 import { lightHitBox } from "./hit";
 import { lightBrightness } from "./sequence";
 
-/** Where the switch and the bulb sit, in the room's frame (the back wall is z = -5.1, the ceiling y = 2.72). */
-export const SWITCH_AT = [-0.1, 1.6, -5.09] as const;
+/**
+ * Where the switch and the bulb sit, in the room's frame (the back wall is z = -5.1, the right-hand wall x = 2.25,
+ * the ceiling y = 2.72). The switch is on the right-hand wall, between the back corner and the poster.
+ */
+export const SWITCH_AT = [2.25, 1.5, -4.74] as const;
 export const BULB_AT = [0.4, 1.9, -3.6] as const;
 const CEILING_Y = 2.72;
-/** The hit boxes' sizes (metres): the plate with a margin, and the glass (0.13 wide, 0.15 tall) with its cap. */
-const SWITCH_HIT = [0.3, 0.36, 0.12] as const;
+/** The switch plate (metres): a real one's size, standing a little proud of the wall, with a rocker that tilts. */
+const PLATE = [0.085, 0.125, 0.012] as const;
+const ROCKER = [0.034, 0.06, 0.014] as const;
+const ROCKER_TILT = 0.26;
+/**
+ * The hit boxes' sizes (metres). The switch's is a good deal bigger than the plate, which is small on screen; the
+ * hotspots still win where they overlap. The bulb's is the glass (0.13 wide, 0.15 tall) with its cap.
+ */
+const SWITCH_HIT = [0.14, 0.34, 0.3] as const;
 const BULB_HIT = [0.15, 0.2, 0.15] as const;
 
 const WARM = new Color("#ffd98a"); // the glass when lit
@@ -40,6 +51,12 @@ const GLASS: [number, number][] = [
 
 const flat = (pts: [number, number][], z = 0) => pts.flatMap(([x, y]) => [x, y, z]);
 const mirror = (pts: [number, number][]): [number, number][] => pts.map(([x, y]) => [-x, y]);
+/** The twelve edges of a box standing on z = 0 and rising to z = d, as polylines. */
+const boxEdges = (w: number, h: number, d: number): number[][] => [
+  flat(rect(w, h), 0),
+  flat(rect(w, h), d),
+  ...rect(w, h).slice(0, 4).map(([x, y]) => [x, y, 0, x, y, d]),
+];
 const rect = (w: number, h: number, cx = 0, cy = 0): [number, number][] => [
   [cx - w / 2, cy - h / 2], [cx + w / 2, cy - h / 2], [cx + w / 2, cy + h / 2], [cx - w / 2, cy + h / 2], [cx - w / 2, cy - h / 2],
 ];
@@ -53,8 +70,7 @@ type Fixture = {
   lever: MeshBasicMaterial;
   glass: MeshBasicMaterial;
   glow: MeshBasicMaterial;
-  leverMesh: Mesh;
-  leverLine: Line2;
+  rocker: Group;
   dispose: () => void;
 };
 
@@ -81,21 +97,28 @@ function build(): Fixture {
     l.raycast = () => {}; // decoration: the invisible hit shapes take the pointer
     return l;
   };
-  const mesh = (g: PlaneGeometry | CircleGeometry | LatheGeometry, m: MeshBasicMaterial) => {
+  const mesh = (g: BoxGeometry | PlaneGeometry | CircleGeometry | LatheGeometry, m: MeshBasicMaterial) => {
     geometries.push(g);
     return new Mesh(g, m);
   };
 
-  // The switch: a plate on the wall with a rocker that sits up for on, down for off.
+  // The switch: a small plate standing proud of the right-hand wall, with a rocker that tilts up for on, down for off.
   const wall = new Group();
   wall.position.set(...SWITCH_AT);
-  const plate = mesh(new PlaneGeometry(0.16, 0.22), fills);
-  const trim = line(flat(rect(0.16, 0.22)), ink);
-  const slot = line(flat(rect(0.07, 0.13), 0.002), ink);
-  const leverMesh = mesh(new PlaneGeometry(0.06, 0.06), lever);
-  leverMesh.position.z = 0.004;
-  const leverLine = line(flat(rect(0.06, 0.06), 0.005), ink);
-  wall.add(plate, trim, slot, leverMesh, leverLine);
+  wall.rotation.y = -Math.PI / 2; // its face looks into the room
+  const [pw, ph, pd] = PLATE;
+  const plate = mesh(new BoxGeometry(pw, ph, pd), fills);
+  plate.position.z = pd / 2;
+  plate.userData.cleanEdges = true; // its edges are drawn here, in the fixture's own line
+  wall.add(plate, ...boxEdges(pw, ph, pd).map((points) => line(points, ink)));
+  const rocker = new Group();
+  rocker.position.z = pd;
+  const [rw, rh, rd] = ROCKER;
+  const rockerMesh = mesh(new BoxGeometry(rw, rh, rd), lever);
+  rockerMesh.position.z = rd / 2;
+  rockerMesh.userData.cleanEdges = true;
+  rocker.add(rockerMesh, ...boxEdges(rw, rh, rd).map((points) => line(points, ink)));
+  wall.add(rocker);
   root.add(wall);
 
   // The bulb: a cord from the ceiling, a screw cap, the glass and its filament, and a glow round it.
@@ -119,7 +142,7 @@ function build(): Fixture {
   bulb.add(glassMesh, halo);
   root.add(bulb);
 
-  return { root, lines, ink, filament, fills, lever, glass, glow, leverMesh, leverLine, dispose: () => geometries.forEach((g) => g.dispose()) };
+  return { root, lines, ink, filament, fills, lever, glass, glow, rocker, dispose: () => geometries.forEach((g) => g.dispose()) };
 }
 
 type Props = {
@@ -129,7 +152,7 @@ type Props = {
 };
 
 /**
- * The switch on the back wall and the halogen bulb hanging from the ceiling, drawn in the room's white-line style.
+ * The switch on the right-hand wall and the halogen bulb hanging from the ceiling, drawn in the room's white-line style.
  * The bulb follows the light's state (flicker, steady on, off); the switch's rocker follows it too. The hit shapes
  * answer only when the room is idle, so they never take a click from an open object or from the walk-in.
  */
@@ -144,13 +167,14 @@ export default function LightFixture({ scene, director, reduced }: Props) {
   modeRef.current = mode;
 
   useEffect(() => {
+    beginVisit(); // every visit starts in the dark; the light comes on once the visitor is inside
     const f = build();
     fixture.current = f;
     const parent = scene.getObjectByName("office_room") ?? scene;
     // Invisible shapes over the plate and the bulb take the pointer, only while the room is idle.
     const hitMaterial = new MeshBasicMaterial({ visible: false });
     const enabled = () => director.current.kind === "idle";
-    const switchHit = lightHitBox(SWITCH_HIT, SWITCH_AT, hitMaterial, enabled);
+    const switchHit = lightHitBox(SWITCH_HIT, [SWITCH_AT[0] - SWITCH_HIT[0] / 2, SWITCH_AT[1], SWITCH_AT[2]], hitMaterial, enabled);
     // Just the drawn glass and its cap, and a little margin: anything wider could reach over a hotspot beside it.
     const bulbHit = lightHitBox(BULB_HIT, [BULB_AT[0], BULB_AT[1] + 0.02, BULB_AT[2]], hitMaterial, enabled);
     f.root.add(switchHit, bulbHit);
@@ -176,21 +200,22 @@ export default function LightFixture({ scene, director, reduced }: Props) {
   useFrame(() => {
     const f = fixture.current;
     if (!f) return;
+    // Dark outside, light inside: the light comes on as the visitor walks in and goes off as they leave.
+    setInside(director.current.kind !== "walkIn", reduced);
     const palette = palettes[modeRef.current];
     const k = lightBrightness(light, flickerElapsedMs() / 1000, seed, reduced);
     const key = `${modeRef.current}:${light}:${k.toFixed(3)}`;
     if (key === lastKey.current) return;
     lastKey.current = key;
+    const on = light !== "off";
     f.lines.forEach((m) => m.resolution.lengthSq() === 0 && m.resolution.set(width, height));
     f.ink.color.set(palette.line);
     f.fills.color.set(palette.background);
-    f.lever.color.set(palette.line);
+    f.lever.color.set(palette.background).lerp(WARM, on ? 0.55 : 0);
     f.glass.color.set(palette.background).lerp(WARM, k);
     f.filament.color.set(palette.line).lerp(new Color(FILAMENT_ON[modeRef.current]), k);
     f.glow.opacity = 0.22 * k;
-    const on = light !== "off";
-    f.leverMesh.position.y = on ? 0.03 : -0.03;
-    f.leverLine.position.y = on ? 0.03 : -0.03;
+    f.rocker.rotation.x = on ? ROCKER_TILT : -ROCKER_TILT;
   });
 
   return null;

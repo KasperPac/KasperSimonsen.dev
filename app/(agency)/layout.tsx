@@ -8,8 +8,8 @@ const note = Caveat({ subsets: ["latin"], weight: ["400"], variable: "--agency-n
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://kaspersimonsen.dev"),
-  title: "KS — Websites, AI agents & business software",
-  description: "Websites, custom AI agents, business software and digital support for small businesses. A Melbourne practice led by Kasper Simonsen, a Claude Certified Architect.",
+  title: "KS Agency — Websites, AI agents & business software",
+  description: "Websites, custom AI agents, business software and digital support for small businesses. KS Agency is a Melbourne digital agency with a Claude Certified Architect leading its AI work.",
   robots: { index: false, follow: false },
 };
 
