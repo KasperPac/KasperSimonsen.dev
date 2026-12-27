@@ -19,7 +19,7 @@ export default function EnquiryForm() {
         body: JSON.stringify({
           name: data.get("name"), email: data.get("email"),
           subject: `KS Agency enquiry: ${data.get("help") || "Let’s talk"}`,
-          message: `${data.get("business") ? `Business: ${data.get("business")}\n\n` : ""}${data.get("message")}`,
+          message: `${data.get("business") ? `Business: ${data.get("business")}\n\n` : ""}${data.get("source") ? `Heard about us: ${data.get("source")}\n\n` : ""}${data.get("message")}`,
         }),
       });
       setStatus(response.ok ? "sent" : "error");
@@ -39,6 +39,7 @@ export default function EnquiryForm() {
       <label>Business name <span className="optional">(optional)</span><input name="business" autoComplete="organization" maxLength={200} /></label>
       <label>What would you like help with?<select name="help" defaultValue="Not sure yet"><option>Not sure yet</option><option>A website</option><option>Business software</option><option>AI agents & automation</option><option>Digital support</option></select></label>
       <label>A little about what you need<textarea name="message" required rows={4} maxLength={10000} placeholder="What would you like to make better?" /></label>
+      <label>How did you hear about us? <span className="optional">(optional)</span><select name="source" defaultValue=""><option value="">Choose one</option><option>Facebook or Instagram</option><option>LinkedIn</option><option>Google or another search</option><option>Someone recommended you</option><option>Somewhere else</option></select></label>
       <p className="form-note">We’ll use these details to respond to your enquiry. Please leave out passwords or sensitive customer information.</p>
       <button className="button button-accent" type="submit">{status === "sending" ? "Sending your enquiry…" : "Send enquiry"}<span aria-hidden="true">↗</span></button>
       {status === "error" && <p role="alert">Your enquiry couldn’t be sent. Please try again or email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Your details are still here.</p>}
