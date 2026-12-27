@@ -74,6 +74,7 @@ test("enquiry validates, retains input on failure, and reports confirmed success
   await page.getByLabel("Business name").fill("Test business");
   await page.getByLabel("What would you like help with?").selectOption("AI agents & automation");
   await page.getByLabel("A little about what you need").fill("An agent to help prepare customer enquiries for review.");
+  await page.getByLabel("How did you hear about us?").selectOption("Facebook or Instagram");
   let payload: Record<string, string> | undefined;
   let succeed = false;
   await page.route("**/api/contact", async route => {
@@ -86,7 +87,7 @@ test("enquiry validates, retains input on failure, and reports confirmed success
   succeed = true;
   await submit.click();
   await expect(page.getByRole("status")).toContainText("Your enquiry is with us");
-  expect(payload).toEqual({ name: "Agency preview test", email: "preview@example.com", subject: "KS Agency enquiry: AI agents & automation", message: "Business: Test business\n\nAn agent to help prepare customer enquiries for review." });
+  expect(payload).toEqual({ name: "Agency preview test", email: "preview@example.com", subject: "KS Agency enquiry: AI agents & automation", message: "Business: Test business\n\nHeard about us: Facebook or Instagram\n\nAn agent to help prepare customer enquiries for review." });
 });
 
 test("phone navigation and content fit narrow screens", async ({ page }) => {
