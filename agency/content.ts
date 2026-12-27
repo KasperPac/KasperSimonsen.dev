@@ -6,7 +6,8 @@
  * better screenshots would follow.
  *
  * Marianne's Hair is described as a booking platform, not only a website (his instruction of 12 November).
- * The Pac Hub image is blurred (customer, job and people) and must stay that way.
+ * The Pac Hub image has the customer, job, people, document titles and document numbers covered with solid
+ * bars, drawn into the file itself. A replacement needs the same (Kasper, 27 December 2026).
  * "Our admin" and "Our processes" have no real job to show yet, so their screens are drawn examples and
  * their captions say so.
  */
@@ -26,7 +27,7 @@ export const heroImages = {
   // The same page on a phone. Decorative beside the browser image, so it carries no alt text.
   sitePhone: { src: "/agency/manuva-end-phone.jpg", width: 1170, height: 2532, alt: "" },
   booking: { src: "/agency/mh-booking-phone.jpg", width: 1080, height: 2238, alt: "The new booking screen in the Marianne’s Hair booking platform, with fields for the client, service, stylist, date and time" },
-  register: { src: "/agency/pac-hub-documents.jpg", width: 1905, height: 1061, alt: "Pac Hub’s document register for a job, listing its quotes, safety documents and their revision history" },
+  register: { src: "/agency/pac-hub-documents-covered.jpg", width: 1905, height: 1061, alt: "Pac Hub’s document register for a job, with its documents grouped by type and a revision history open. Titles, numbers and names are covered" },
 } as const;
 
 /**

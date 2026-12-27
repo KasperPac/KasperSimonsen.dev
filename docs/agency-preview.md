@@ -24,4 +24,6 @@ Section headers, 13 November: Kasper said the section headers were too easy to m
 
 Release, 13 November: Kasper asked for the page to go live at kaspersimonsen.dev/agency. It keeps `noindex, nofollow` from its layout, it is not in the sitemap, and nothing on the portfolio links to it, so it is reachable by its address only. The enquiry form uses the portfolio's existing contact API.
 
+Search, 27 December: Kasper asked for Google to be able to list the page. `/agency` now sets its own `index, follow` and canonical address, and is in the sitemap. The work pages under `/agency/work` keep the layout's `noindex, nofollow`, because they repeat the projects under `/work`. Nothing on the portfolio links to the agency yet.
+
 Where things are: the hero project is `heroWork` in `agency/content.ts`; `agency/HeroWork.tsx` draws the frames. Section names are `.section-label` in `app/(agency)/agency.css`. The sketches are generated artwork in `agency/sketches.ts` (Figma node `196:427`), drawn by `agency/ServiceSketch.tsx`, which replaces `ServiceIcon.tsx`. Ticks are `agency/Tick.tsx`. The accent is the `--accent` token at the top of `app/(agency)/agency.css`. Open points: the Figma board's own desktop device frame shows the salon's phone number, which must stay blurred, so do not use that frame; the posts and the Figma variables do not carry the yellow yet.

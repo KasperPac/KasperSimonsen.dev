@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { CONTACT_EMAIL } from "@/content/contact";
 import { aiCapabilities, aiCredential, aiExample, aiSteps } from "@/agency/content";
 import { exampleScreens } from "@/agency/AgentExample";
@@ -6,6 +7,15 @@ import Services from "@/agency/Services";
 import Hero from "@/agency/Hero";
 import OfficeInvitation from "@/agency/OfficeInvitation";
 import Tick from "@/agency/Tick";
+
+/**
+ * Search engines may list this page (Kasper, 27 December 2026). The layout keeps the rest of the agency's
+ * pages out: its work pages repeat the projects already listed under /work.
+ */
+export const metadata: Metadata = {
+  alternates: { canonical: "/agency" },
+  robots: { index: true, follow: true },
+};
 
 function Mark() {
   return <img src="/agency/ks-mark.svg" width="68" height="56" alt="KS" />;
