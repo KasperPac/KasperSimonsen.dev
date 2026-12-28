@@ -1,0 +1,16 @@
+/* For comparing heroes only, not for merging. /agency?hero=white, yellow, white-block or yellow-block. This branch's default is white. */
+html[data-hero^=yellow] :is(.agency-bar,.lead){background:var(--yellow);box-shadow:none}
+html[data-hero=yellow] :is(.lead-slot,.lead-fly,.lead-tag),html[data-hero^=yellow] .lead-pills span{background:var(--white)}
+/* The headline in a speech block: ink on yellow, as the system has it, and yellow on white. The second line is the longest, so the block keeps its size while the answer changes. */
+html[data-hero$=block]{--say:var(--yellow);--say-words:var(--ink);--say-tag:var(--white)}
+html[data-hero=yellow-block]{--say:var(--ink);--say-words:var(--white);--say-tag:var(--yellow)}
+html[data-hero$=block] .lead h1{position:relative;margin-bottom:.5em;padding:.36em .46em .42em;background:var(--say);color:var(--say-words);font-size:clamp(40px,8.4vh,72px);text-align:left;white-space:nowrap}
+html[data-hero$=block] .lead h1:after{content:"";position:absolute;top:calc(100% - 1px);left:.46em;border-top:.56em solid var(--say);border-right:.58em solid transparent}
+html[data-hero$=block] :is(.lead-slot,.lead-fly,.lead-tag){background:var(--say-tag);color:var(--ink)}
+html[data-hero$=block] .lead-pills{margin-top:clamp(8px,2vh,20px)}
+html[data-hero$=block] .lead-cta{margin-top:clamp(8px,1.6vh,18px)}
+html[data-hero$=block] .lead-cap{margin-top:clamp(12px,2.6vh,28px)!important}
+@media(max-width:600px){
+html[data-hero$=block] .lead h1{justify-self:start;margin-left:-20px;padding-left:20px;font-size:min(44px,calc((100vw - 40px)/9.5))}
+html[data-hero$=block] .lead h1:after{left:20px}
+}

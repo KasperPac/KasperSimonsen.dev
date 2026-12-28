@@ -1,3 +1,4 @@
+import "../hero-compare.css";
 import type { Metadata } from "next";
 import { CONTACT_EMAIL } from "@/content/contact";
 import { aiCapabilities, aiCredential, aiExample, aiSteps } from "@/agency/content";
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
 const nav = [["Services", "services"], ["AI & agents", "ai-agents"], ["Our work", "work"]] as const;
 
 export default function AgencyPage() {
-  return <>
+  return <><script dangerouslySetInnerHTML={{ __html: "document.documentElement.dataset.hero=new URLSearchParams(location.search).get('hero')||'white'" }} />
     <a className="skip-link" href="#main">Skip to content</a>
     <div className="agency-bar"><header className="agency-header wrap">
       <a className="brand" href="/agency" aria-label="KS Agency home"><Mark on="yellow" /><span>KS Agency<br /><small>Melbourne, Australia</small></span></a>
