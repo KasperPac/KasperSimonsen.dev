@@ -64,7 +64,7 @@
 .ks-header .ks-button{white-space:nowrap;min-height:48px;padding-block:11px}
 .ks-hero{position:relative;overflow:hidden}
 .ks-hero:after{content:"";position:absolute;inset:auto 0 0;height:var(--band,96px);background:var(--ks-ink)}
-.ks-hero-body{display:grid;grid-template-columns:1.1fr 1fr;gap:var(--ks-space-48);align-items:end;padding-top:40px}
+.ks-hero-body{display:grid;grid-template-columns:1.1fr 1fr;gap:var(--ks-space-48);align-items:end;padding-top:64px}
 .ks-hero-copy{padding-bottom:160px}
 .ks-hero-copy .ks-lead{margin:28px 0 32px;max-width:23em}
 .ks-hero-fig{position:relative;margin-bottom:160px;align-self:center}
@@ -117,7 +117,7 @@
 .ks-h1{font-size:48px}.ks-h2{font-size:38px}.ks-h3{font-size:26px}.ks-lead{font-size:19px}
 .ks-lockup{height:42px}
 .ks-header{padding-block:18px}.ks-header nav{display:none}.ks-header .ks-button{white-space:nowrap;margin-left:auto;padding-inline:16px}
-.ks-hero-body{grid-template-columns:1fr;gap:52px;padding-top:28px}.ks-hero-copy{padding-bottom:0}
+.ks-hero-body{grid-template-columns:1fr;gap:52px;padding-top:40px}.ks-hero-copy{padding-bottom:0}
 .ks-hero-note{right:auto;left:24px}
 .ks-section{padding-block:64px}
 .ks-example{grid-template-columns:1fr;gap:var(--ks-space-16)}
