@@ -16,6 +16,8 @@ const add = (row, id, w, h, s) => {
   const f = document.createElement("figure"), c = document.createElement("figcaption"), b = document.createElement("div"), i = document.createElement("iframe");
   c.textContent = kinds[id]; b.className = "box"; b.style.cssText = `width:${w*s}px;height:${h*s}px`;
   i.width = w; i.height = h; i.style.transform = `scale(${s})`; i.title = kinds[id];
+  i.setAttribute("aria-hidden", "true");
+  i.onload = () => { const e = i.contentDocument.createElement("style"); e.textContent = "html{scrollbar-width:none}vercel-live-feedback{display:none!important}"; i.contentDocument.head.append(e); };
   i.src = "/agency?hero=" + id; b.append(i); f.append(c, b); document.getElementById(row).append(f);
 };
 const wide = Math.min(1, (innerWidth - 90) / 2 / 1440), small = Math.min(1, (innerWidth - 140) / 4 / 390);

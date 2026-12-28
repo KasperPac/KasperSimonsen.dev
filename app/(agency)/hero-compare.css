@@ -11,6 +11,7 @@ html[data-hero$=block] .lead-pills{margin-top:clamp(8px,2vh,20px)}
 html[data-hero$=block] .lead-cta{margin-top:clamp(8px,1.6vh,18px)}
 html[data-hero$=block] .lead-cap{margin-top:clamp(12px,2.6vh,28px)!important}
 @media(max-width:600px){
-html[data-hero$=block] .lead h1{justify-self:start;margin-left:-20px;padding-left:20px;font-size:min(44px,calc((100vw - 40px)/9.5))}
+html[data-hero$=block] .lead-text{container-type:inline-size}
+html[data-hero$=block] .lead h1{justify-self:start;margin-left:-20px;padding-left:20px;font-size:min(44px,calc(100cqw/9.6))}
 html[data-hero$=block] .lead h1:after{left:20px}
 }
