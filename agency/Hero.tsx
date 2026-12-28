@@ -6,7 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { heroAnswers, aiCredential } from "./content";
 import { AgentShot, AnswerScreen } from "./HeroScreens";
 import type { DeviceLayout } from "./HeroDevices";
-import { SLIDE_MS, bandState, ease, restLayout, scrollParts } from "./heroScroll";
+import { BAND_VH, PLAY_VH, SLIDE_MS, TYPE_MS, bandState, ease, restLayout, scrollParts } from "./heroScroll";
 
 // The 3D devices need WebGL, so they load in the browser only. Until they are ready the CSS ones show.
 const HeroDevices = dynamic(() => import("./HeroDevices"), { ssr: false });
@@ -78,7 +78,7 @@ export default function Hero() {
       text0.current = next;
       setTyped(next);
       if (!deleting && next.length >= pick.length) clearInterval(timer);
-    }, 30);
+    }, TYPE_MS);
     return () => clearInterval(timer);
   }, [index, live]);
 
@@ -187,7 +187,7 @@ export default function Hero() {
   const shown = live ? typed : answer.pick;
 
   return (
-    <section className="lead" aria-labelledby="hero-title" data-live={live ? "" : undefined} ref={section}>
+    <section className="lead" aria-labelledby="hero-title" data-live={live ? "" : undefined} ref={section} style={{ "--slide": `${SLIDE_MS}ms`, "--scroll": `${BAND_VH + PLAY_VH}vh` } as React.CSSProperties}>
       <div className="lead-stage" ref={stage} data-gl={live && gl ? "" : undefined}>
         <div className="lead-band" aria-hidden="true" />
         <div className="lead-text" ref={text}>

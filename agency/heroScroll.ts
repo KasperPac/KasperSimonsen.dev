@@ -1,7 +1,9 @@
 /** Layout and scroll maths for the agency hero. Pure, so they can be tested without a browser. */
 
-/** How long each answer stays before the next one starts. The pills drain over the same time. */
-export const SLIDE_MS = 4600;
+/** How long each answer stays before the next one starts. The pills drain over the same time. Once an answer has typed, nearly 3 seconds are left to read it. */
+export const SLIDE_MS = 3200;
+/** One letter of the answer, deleted or typed. */
+export const TYPE_MS = 20;
 
 const BAR = 26;
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
@@ -53,9 +55,9 @@ export function bandState(p: number, { bandTop0, frameH, top }: { bandTop0: numb
   };
 }
 
-/** How far the page scrolls while the band rises, and then while the agent example plays, in viewport heights. */
-export const BAND_VH = 130;
-export const PLAY_VH = 320;
+/** How far the page scrolls while the band rises, and then while the agent example plays, in viewport heights. Hero.tsx passes their sum to the stylesheet. */
+export const BAND_VH = 100;
+export const PLAY_VH = 240;
 /** The agent example starts once the device has turned over, a little before the band has finished rising. */
 export const PLAY_FROM = 0.7;
 

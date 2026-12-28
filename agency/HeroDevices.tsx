@@ -502,7 +502,8 @@ function Scene({ index, layout, onReady }: { index: number; layout: React.RefObj
       camera.far = distance * 4;
       camera.updateProjectionMatrix();
     }
-    const k = 1 - Math.exp(-7 * Math.min(delta, 0.1));
+    // How quickly a device settles after a change: about a quarter of a second.
+    const k = 1 - Math.exp(-11 * Math.min(delta, 0.1));
     const top = height / 2 - now.fy;
     const step = now.fw * 0.96 + 24;
     const lean = 1 - now.spread / 1.5;
