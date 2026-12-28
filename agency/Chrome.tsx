@@ -1,3 +1,4 @@
+import Image from "next/image";
 import markOnInk from "ks-design-system/logos/mark-on-ink.svg";
 import markOnYellow from "ks-design-system/logos/mark-on-yellow.svg";
 
@@ -5,7 +6,7 @@ import markOnYellow from "ks-design-system/logos/mark-on-yellow.svg";
 
 /** The design system's own logo files: ink for the yellow header, white with a yellow rope for the ink footer. */
 export function Mark({ on }: { on: "yellow" | "ink" }) {
-  return <img src={(on === "yellow" ? markOnYellow : markOnInk).src} width="68" height="56" alt="KS" />;
+  return <Image src={on === "yellow" ? markOnYellow : markOnInk} width={68} height={56} alt="KS" loading="eager" unoptimized />;
 }
 
 const nav = [["Services", "/agency#services"], ["AI & agents", "/agency#ai-agents"], ["Our work", "/agency/work"]] as const;

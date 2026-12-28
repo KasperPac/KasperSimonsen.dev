@@ -1,5 +1,22 @@
 # KS agency preview
 
+## The look since 29 December 2026
+
+The agency pages now take their look from the [KS Agency design system](https://github.com/KasperPac/ks-design-system), installed as `ks-design-system`. Where the notes further down give colours, fonts or a use for yellow, they are history: the paper tones, `#f4bf2a`, IBM Plex Mono and the handwriting are gone. `app/(agency)/agency.css` and `agency/HeroDevices.tsx` take every brand colour from the package, and the logo files come from it too.
+
+What the pages still do differently from the system. Leave these alone unless the task is to fix one, and don't copy them:
+
+- **Order:** websites come first in the hero and the services. The system leads with connected systems.
+- **Hero:** centred, with devices for a picture. The system sets it left, with two systems talking in speech blocks. The answer keeps changing by itself, and the devices tilt, move and cast shadows.
+- **Services:** the open service isn't on yellow, and has a tilted device beside it.
+- **Buttons and links:** they end in an arrow, and a section can have more than one.
+- **Round shapes:** the ticks, the initials and the step numbers are circles, and the drawn apps have round labels.
+- **Drawings:** the office door and the service sketches are pen drawings, and the words on the door are under 15px.
+- **Logo:** the name beside the mark is live text with the city under it. The system has one drawn lockup.
+- **Words:** headings such as “Services we offer” have no full stop, and the enquiry form asks a different question.
+
+## How the page came about
+
 User brief, 12 November 2026: create an approachable agency site for business owners. Clearly explain services, business types and sectors, small-business support, and how to make contact. The business name is undecided. Industrial automation is linked separately, not a core agency service. Use the existing Figma board as visual inspiration.
 
 The first draft lives at `/agency`, in a separate worktree based on production commit `34acdd8`. Nothing is published. Claude's uncommitted `oneshot-office` worktree remains intact.

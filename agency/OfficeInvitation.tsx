@@ -1,3 +1,4 @@
+import Image from "next/image";
 import markOnYellow from "ks-design-system/logos/mark-on-yellow.svg";
 
 /**
@@ -33,7 +34,7 @@ export default function OfficeInvitation() {
             </svg>
             <div className="office-door">
               <div className="office-door-panel">
-                <img src={markOnYellow.src} width="68" height="56" alt="" />
+                <Image src={markOnYellow} width={68} height={56} alt="" loading="eager" unoptimized />
                 <span>The office</span>
               </div>
               <span className="office-door-handle" />
