@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { CONTACT_EMAIL } from "@/content/contact";
 import { aiCapabilities, aiCredential, aiExample, aiSteps } from "@/agency/content";
 import { exampleScreens } from "@/agency/AgentExample";
+import { Mark } from "@/agency/Chrome";
 import EnquiryForm from "@/agency/EnquiryForm";
 import Services from "@/agency/Services";
 import Hero from "@/agency/Hero";
@@ -17,17 +18,13 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-function Mark() {
-  return <img src="/agency/ks-mark.svg" width="68" height="56" alt="KS" />;
-}
-
 const nav = [["Services", "services"], ["AI & agents", "ai-agents"], ["Our work", "work"]] as const;
 
 export default function AgencyPage() {
   return <>
     <a className="skip-link" href="#main">Skip to content</a>
     <div className="agency-bar"><header className="agency-header wrap">
-      <a className="brand" href="/agency" aria-label="KS Agency home"><Mark /><span>KS Agency<br /><small>Melbourne, Australia</small></span></a>
+      <a className="brand" href="/agency" aria-label="KS Agency home"><Mark on="yellow" /><span>KS Agency<br /><small>Melbourne, Australia</small></span></a>
       <span id="lead-slot" className="lead-slot" aria-hidden="true" />
       <nav className="desktop-nav" aria-label="Main navigation">{nav.map(([label, id]) => <a key={id} href={`#${id}`}>{label}</a>)}</nav>
       <a className="button nav-contact" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
@@ -81,6 +78,6 @@ export default function AgencyPage() {
 
       <section id="contact" className="contact-section" aria-labelledby="contact-title"><div className="wrap contact-layout"><div className="contact-copy"><h2 id="contact-title">What would make<br />your working day<br />a little easier?</h2><p>Tell us about your business and what you have in mind. It’s fine if you’re still figuring it out.</p><a className="email-link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a><p className="contact-location">Melbourne, Australia</p></div><EnquiryForm /></div></section>
     </main>
-    <footer className="wrap agency-footer"><a className="brand" href="/agency"><Mark /><span>KS Agency<br /><small>Melbourne, Australia</small></span></a><p>Websites, AI and practical support.</p><div><a href="/agency/work">Our work</a><a href="/office">Interactive office</a><a href="/services/industrial-automation">Industrial automation <span aria-hidden="true">↗</span></a><a href="#contact">Contact</a></div></footer>
+    <footer className="wrap agency-footer"><a className="brand" href="/agency"><Mark on="ink" /><span>KS Agency<br /><small>Melbourne, Australia</small></span></a><p>Websites, AI and practical support.</p><div><a href="/agency/work">Our work</a><a href="/office">Interactive office</a><a href="/services/industrial-automation">Industrial automation <span aria-hidden="true">↗</span></a><a href="#contact">Contact</a></div></footer>
   </>;
 }

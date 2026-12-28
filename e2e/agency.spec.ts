@@ -27,7 +27,7 @@ test("agency is readable, routes visitors to services, and keeps industrial work
   expect(errors).toEqual([]);
 });
 
-test("the chosen design: real work up top, a sketch per service, the example as a sequence, one accent", async ({ page }) => {
+test("the chosen design: real work up top, a sketch per service, the example as a sequence, buttons that follow their ground", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/agency");
   // The hero: five answers, one pill each, and a screen for each. Only the current screen is exposed.
@@ -51,15 +51,16 @@ test("the chosen design: real work up top, a sketch per service, the example as 
   await expect(page.locator("#ai-agents ol > li").nth(1)).toContainText("prepares a draft response");
   await expect(page.getByRole("button", { name: "Approve and send" })).toHaveCount(0);
   await expect(page.locator("#ai-agents")).toContainText("One example.");
-  // Handwriting is kept to one note: the door.
+  // One note beside the drawn door.
   await expect(page.locator(".office-door-note")).toHaveCount(1);
   await expect(page.getByText("Start with a conversation.")).toHaveCount(0);
-  // One accent: the main contact button of a section and the form's send button share it. The header button does not.
+  // Buttons follow their ground: ink on yellow and white, yellow on ink.
   const background = (selector: string) => page.locator(selector).first().evaluate(element => getComputedStyle(element).backgroundColor);
-  const accent = await background(".lead-cta");
-  expect(await background('.enquiry-form button[type="submit"]')).toBe(accent);
-  expect(await background(".nav-contact")).not.toBe(accent);
-  expect(await background("#work .button")).not.toBe(accent);
+  const ink = await background("#contact"), yellow = await background(".agency-bar");
+  expect(await background(".lead-cta")).toBe(ink);
+  expect(await background(".nav-contact")).toBe(ink);
+  expect(await background("#work .button")).toBe(ink);
+  expect(await background('.enquiry-form button[type="submit"]')).toBe(yellow);
   // The sections have no label above their headings.
   await expect(page.locator(".section-label")).toHaveCount(0);
 });

@@ -117,6 +117,25 @@ changes on the actual page before changing the mark. Product references to
 Claude/Anthropic describe those products; keep their names accurate.
 
 Keep each site variant's existing design; office colours are in `office/theme.ts`.
+
+**The agency pages** (`app/(agency)/`, `agency/`) follow the KS Agency design
+system, installed as the `ks-design-system` package. This covers every change to
+them, small ones included:
+
+- First read `node_modules/ks-design-system/AGENTS.md` and `RULES.md`. The master
+  is <https://github.com/KasperPac/ks-design-system>.
+- Take colours from the variables at the top of `app/(agency)/agency.css`, and in
+  code from `ks-design-system/colors.json`. Never type a colour value, and never
+  bring back the old yellow, the cream paper tones, Plex Mono or handwriting.
+- Buttons are ink on yellow or white (`.button`) and yellow on ink (`.button-yellow`).
+- The pages don't follow every rule yet. `docs/agency-preview.md` lists what's
+  left. Don't copy those parts, and don't rebuild them unless the task says so.
+- `package.json` pins the version. Change it only when the task is to update the
+  design system, and look at every agency page afterwards.
+
+The design system covers the agency only. The office, `/v2` and the portfolio
+keep their own looks.
+
 Reports about app builds must use the Kasper Simonsen Design System at
 `C:\dev\Kasper Simonsen Dev DS` after reading its `README.md` and `SKILL.md`:
 four house fonts, background `#0B0B0B`, accent `#FF5A1F`, hairlines, real numbers.

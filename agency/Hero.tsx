@@ -201,7 +201,7 @@ export default function Hero() {
               </button>
             ))}
           </div>
-          <a className="button button-accent lead-cta" href="#contact">{answer.cta} <span aria-hidden="true">↗</span></a>
+          <a className="button lead-cta" href="#contact">{answer.cta} <span aria-hidden="true">↗</span></a>
           <p className="lead-cap"><strong>{answer.name}</strong><span>{answer.detail}</span></p>
         </div>
         <div className="lead-lower">

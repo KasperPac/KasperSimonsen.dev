@@ -4,6 +4,7 @@ import { Component, Suspense, useEffect, useMemo, useRef, useState } from "react
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Environment, Lightformer, useGLTF, useTexture } from "@react-three/drei";
 import * as THREE from "three";
+import colors from "ks-design-system/colors.json";
 import manifest from "@/office/manifest.json";
 import { playState } from "./heroScroll";
 import { aiExample, heroAdmin, heroAnswers, heroImages, heroPlan } from "./content";
@@ -22,7 +23,8 @@ export type DeviceLayout = { fw: number; fh: number; fy: number; spread: number;
 
 const FOV = 26;
 const COUNT = heroAnswers.length;
-const INK = "#172b36", SLATE = "#486b7d", RULE = "#c5c9c5", PLATE = "#dfe7ea", WHITE = "#faf9f5", ACCENT = "#f4bf2a", MIST = "#b9cbd3";
+// The drawn screens use the design system's colours, the same ones as agency.css. Take a colour from here, never type one.
+const { yellow: YELLOW, ink: INK, "ink-raised": INK_RAISED, white: WHITE, fog: FOG, mist: MIST, slate: SLATE } = colors;
 
 const offset = (k: number, index: number) => {
   const d = (((k - index) % COUNT) + COUNT) % COUNT;
@@ -51,7 +53,7 @@ function tick(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, do
   ctx.beginPath();
   ctx.arc(x, y, r, 0, Math.PI * 2);
   if (!done) { ctx.setLineDash([7, 6]); ctx.lineWidth = 3; ctx.strokeStyle = SLATE; ctx.stroke(); ctx.setLineDash([]); return; }
-  ctx.fillStyle = ACCENT;
+  ctx.fillStyle = YELLOW;
   ctx.fill();
   ctx.beginPath();
   ctx.moveTo(x - r * 0.42, y + r * 0.02);
@@ -74,9 +76,9 @@ function frame(ctx: CanvasRenderingContext2D, font: Font, app: AppFrame, crumb: 
   ctx.fillRect(0, 0, 1600, 900);
   ctx.fillStyle = INK;
   ctx.fillRect(0, 0, SIDE, 900);
-  box(ctx, 28, 30, 52, 52, 12, ACCENT);
+  box(ctx, 28, 30, 52, 52, 12, YELLOW);
   ctx.fillStyle = INK;
-  ctx.font = font(600, 22);
+  ctx.font = font(700, 22);
   ctx.textAlign = "center";
   ctx.fillText(app.mark, 54, 64);
   ctx.textAlign = "left";
@@ -89,13 +91,13 @@ function frame(ctx: CanvasRenderingContext2D, font: Font, app: AppFrame, crumb: 
   ctx.font = font(400, 23);
   app.nav.forEach((name, i) => {
     const y = 160 + i * 56, on = name === app.page;
-    if (on) { box(ctx, 16, y - 32, 208, 48, 10, "#27414f"); box(ctx, 16, y - 22, 5, 28, 3, ACCENT); }
+    if (on) { box(ctx, 16, y - 32, 208, 48, 10, INK_RAISED); box(ctx, 16, y - 22, 5, 28, 3, YELLOW); }
     ctx.fillStyle = on ? WHITE : MIST;
     ctx.fillText(name, 40, y);
   });
   ctx.beginPath();
   ctx.arc(48, 850, 20, 0, Math.PI * 2);
-  ctx.fillStyle = "#27414f";
+  ctx.fillStyle = INK_RAISED;
   ctx.fill();
   ctx.fillStyle = MIST;
   ctx.font = font(500, 16);
@@ -112,7 +114,7 @@ function frame(ctx: CanvasRenderingContext2D, font: Font, app: AppFrame, crumb: 
   ctx.fillText(app.title, X0, 106);
   const chip = X0 + ctx.measureText(app.title).width + 22;
   ctx.font = font(500, 20);
-  box(ctx, chip, 76, ctx.measureText(app.status).width + 36, 40, 20, ACCENT);
+  box(ctx, chip, 76, ctx.measureText(app.status).width + 36, 40, 20, YELLOW);
   ctx.fillStyle = INK;
   ctx.fillText(app.status, chip + 18, 103);
 }
@@ -126,7 +128,7 @@ const drawings = {
     const gap = 20, w = (1570 - X0 - gap * 3) / 4;
     app.stats.forEach((stat, i) => {
       const x = X0 + i * (w + gap);
-      box(ctx, x, 150, w, 122, 14, PLATE);
+      box(ctx, x, 150, w, 122, 14, FOG);
       ctx.fillStyle = SLATE;
       ctx.font = font(400, 20);
       ctx.fillText(stat.label, x + 22, 192);
@@ -138,14 +140,14 @@ const drawings = {
     ctx.font = font(500, 27);
     ctx.fillText(app.heading, X0, 334);
     const cols = [X0 + 20, X0 + 200, 1150, 1400];
-    ctx.fillStyle = PLATE;
+    ctx.fillStyle = FOG;
     ctx.fillRect(SIDE, 356, 1600 - SIDE, 46);
     ctx.fillStyle = SLATE;
     ctx.font = font(400, 19);
     app.columns.forEach((name, i) => ctx.fillText(name, cols[i], 386));
     app.rows.forEach((item, i) => {
       const y = 402 + i * 96, mid = y + 48;
-      ctx.fillStyle = RULE;
+      ctx.fillStyle = MIST;
       ctx.fillRect(SIDE, y + 95, 1600 - SIDE, 2);
       ctx.fillStyle = SLATE;
       ctx.font = font(400, 24);
@@ -180,28 +182,28 @@ const drawings = {
       const w = ctx.measureText(name).width, on = name === plan.tab;
       ctx.fillStyle = on ? INK : SLATE;
       ctx.fillText(name, tx, 164);
-      if (on) { ctx.fillStyle = ACCENT; ctx.fillRect(tx, 175, w, 5); }
+      if (on) { ctx.fillStyle = YELLOW; ctx.fillRect(tx, 175, w, 5); }
       tx += w + 44;
     }
     // The timeline.
-    ctx.fillStyle = PLATE;
+    ctx.fillStyle = FOG;
     ctx.fillRect(side, 180, 1600 - side, 52);
     ctx.fillStyle = SLATE;
     ctx.font = font(400, 20);
     ctx.fillText("Task", x0, 213);
     plan.weeks.forEach((week, w) => ctx.fillText(week, left + w * col + 12, 213));
-    ctx.fillStyle = RULE;
+    ctx.fillStyle = MIST;
     for (let w = 0; w <= plan.weeks.length; w++) ctx.fillRect(left + w * col, 232, 2, 668);
     plan.tasks.forEach((task, i) => {
       const y = top + i * row, x = left + task.start * col, mid = y + row / 2, w = task.length * col;
-      ctx.fillStyle = RULE;
+      ctx.fillStyle = MIST;
       ctx.fillRect(side, y + row - 1, 1600 - side, 2);
       ctx.fillStyle = INK;
       ctx.font = font(400, 28);
       ctx.fillText(task.name, x0, mid + 10);
       ctx.beginPath();
       ctx.arc(640, mid, 19, 0, Math.PI * 2);
-      ctx.fillStyle = PLATE;
+      ctx.fillStyle = FOG;
       ctx.fill();
       ctx.fillStyle = SLATE;
       ctx.font = font(500, 16);
@@ -209,9 +211,9 @@ const drawings = {
       ctx.fillText(task.who, 640, mid + 6);
       ctx.textAlign = "left";
       if (!w) { ctx.beginPath(); ctx.moveTo(x, mid - 20); ctx.lineTo(x + 20, mid); ctx.lineTo(x, mid + 20); ctx.lineTo(x - 20, mid); ctx.closePath(); ctx.fillStyle = INK; ctx.fill(); return; }
-      box(ctx, x, mid - 18, w, 36, 18, task.state === "done" ? SLATE : task.state === "active" ? "#f8dd8d" : MIST);
+      box(ctx, x, mid - 18, w, 36, 18, task.state === "done" ? SLATE : task.state === "active" ? MIST : MIST);
       if (task.state !== "active") return;
-      box(ctx, x, mid - 18, Math.max(36, w * task.progress), 36, 18, ACCENT);
+      box(ctx, x, mid - 18, Math.max(36, w * task.progress), 36, 18, YELLOW);
       ctx.fillStyle = SLATE;
       ctx.font = font(400, 19);
       ctx.fillText(`${Math.round(task.progress * 100)}%`, x + w + 10, mid + 7);
@@ -249,7 +251,7 @@ function agentFrame(ctx: CanvasRenderingContext2D, font: Font, play: number, tim
   const now = playState(play, agent.checks.length);
   ctx.globalAlpha = 1;
   ctx.textAlign = "left";
-  ctx.fillStyle = PLATE;
+  ctx.fillStyle = FOG;
   ctx.fillRect(0, 0, 1600, 900);
 
   if (now.mail < 1) {
@@ -278,10 +280,10 @@ function agentFrame(ctx: CanvasRenderingContext2D, font: Font, play: number, tim
     ctx.fillText(enquiry.meta, x + 145, 362);
     ctx.font = font(500, 24);
     const tag = ctx.measureText(enquiry.status).width + 40;
-    box(ctx, x + 650 - tag, 300, tag, 46, 23, ACCENT);
+    box(ctx, x + 650 - tag, 300, tag, 46, 23, YELLOW);
     ctx.fillStyle = INK;
     ctx.fillText(enquiry.status, x + 670 - tag, 331);
-    ctx.fillStyle = RULE;
+    ctx.fillStyle = MIST;
     ctx.fillRect(x + 40, 402, 610, 2);
     ctx.fillStyle = INK;
     ctx.font = font(400, 38);
@@ -295,7 +297,7 @@ function agentFrame(ctx: CanvasRenderingContext2D, font: Font, play: number, tim
     ctx.fillStyle = SLATE;
     ctx.font = font(400, 28);
     ctx.fillText(now.steps[0] === "wait" ? agent.starting : now.steps.every((step) => step === "done") ? agent.finished : agent.meta, 866, 292);
-    ctx.fillStyle = RULE;
+    ctx.fillStyle = MIST;
     ctx.fillRect(866, 326, 618, 2);
     ctx.font = font(400, 36);
     agent.checks.forEach((check, i) => {
@@ -306,7 +308,7 @@ function agentFrame(ctx: CanvasRenderingContext2D, font: Font, play: number, tim
       ctx.lineCap = "round";
       ctx.beginPath();
       ctx.arc(890, y, 21, 0, Math.PI * 2);
-      ctx.strokeStyle = RULE;
+      ctx.strokeStyle = MIST;
       ctx.stroke();
       ctx.beginPath();
       ctx.arc(890, y, 21, time * 6, time * 6 + Math.PI * 0.6);
@@ -329,10 +331,10 @@ function agentFrame(ctx: CanvasRenderingContext2D, font: Font, play: number, tim
     ctx.font = font(500, 22);
     const label = now.sent ? mail.sentBadge : mail.badge;
     const badge = ctx.measureText(label).width + 40;
-    box(ctx, 1552 - badge, 24, badge, 40, 20, ACCENT);
+    box(ctx, 1552 - badge, 24, badge, 40, 20, YELLOW);
     ctx.fillStyle = INK;
     ctx.fillText(label, 1572 - badge, 52);
-    ctx.fillStyle = PLATE;
+    ctx.fillStyle = FOG;
     ctx.fillRect(0, 88, 290, 812);
     ctx.font = font(400, 27);
     mail.folders.forEach((name, i) => {
@@ -340,7 +342,7 @@ function agentFrame(ctx: CanvasRenderingContext2D, font: Font, play: number, tim
       if (on) box(ctx, 20, y - 38, 250, 54, 12, WHITE);
       ctx.fillStyle = on ? INK : SLATE;
       ctx.fillText(name, 48, y);
-      if (on && !now.sent) { box(ctx, 214, y - 28, 36, 34, 17, ACCENT); ctx.fillStyle = INK; ctx.font = font(500, 20); ctx.textAlign = "center"; ctx.fillText("1", 232, y - 4); ctx.textAlign = "left"; ctx.font = font(400, 27); }
+      if (on && !now.sent) { box(ctx, 214, y - 28, 36, 34, 17, YELLOW); ctx.fillStyle = INK; ctx.font = font(500, 20); ctx.textAlign = "center"; ctx.fillText("1", 232, y - 4); ctx.textAlign = "left"; ctx.font = font(400, 27); }
     });
     const x = 350;
     ctx.fillStyle = INK;
@@ -353,7 +355,7 @@ function agentFrame(ctx: CanvasRenderingContext2D, font: Font, play: number, tim
       ctx.fillText(label, x, y);
       ctx.fillStyle = INK;
       ctx.fillText(value, x + 100, y);
-      ctx.fillStyle = RULE;
+      ctx.fillStyle = MIST;
       ctx.fillRect(x, y + 20, 1200, 2);
     });
     // The reply, typed a letter at a time, with a caret that blinks once the typing stops.
@@ -428,7 +430,7 @@ function sheet() {
 
 function drawn(kind: keyof typeof drawings) {
   const { canvas, ctx, font } = sheet();
-  ctx.fillStyle = PLATE;
+  ctx.fillStyle = FOG;
   ctx.fillRect(0, 0, 1600, 900);
   drawings[kind](ctx, font);
   return canvas;

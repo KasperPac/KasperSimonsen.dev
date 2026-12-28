@@ -1,3 +1,5 @@
+import markOnYellow from "ks-design-system/logos/mark-on-yellow.svg";
+
 /**
  * The way into the portfolio. Two doors: the interactive office, or the same projects as a plain page.
  * The drawing is decoration; the two links are the controls.
@@ -31,7 +33,7 @@ export default function OfficeInvitation() {
             </svg>
             <div className="office-door">
               <div className="office-door-panel">
-                <img src="/agency/ks-mark.svg" width="68" height="56" alt="" />
+                <img src={markOnYellow.src} width="68" height="56" alt="" />
                 <span>The office</span>
               </div>
               <span className="office-door-handle" />

@@ -5,7 +5,7 @@
  * the board's 3.2 units and takes its colour from CSS.
  *
  * fill "paper" keeps the board's paper fill. fill "done" marks the ticked part of a sketch, which the page
- * fills with the accent colour. On the board that part is paper (or unfilled, in the document sketch).
+ * fills with yellow. On the board that part is paper (or unfilled, in the document sketch).
  * stroke false is a filled shape with no outline of its own.
  */
 export type SketchPath = { readonly d: string; readonly fill?: "paper" | "done"; readonly stroke?: false };
