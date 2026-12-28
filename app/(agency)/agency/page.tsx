@@ -24,7 +24,7 @@ export default function AgencyPage() {
   return <>
     <a className="skip-link" href="#main">Skip to content</a>
     <div className="agency-bar"><header className="agency-header wrap">
-      <a className="brand" href="/agency" aria-label="KS Agency home"><Mark on="yellow" /><span>KS Agency<br /><small>Melbourne, Australia</small></span></a>
+      <a className="brand" href="/agency" aria-label="KS Agency home"><Mark on="white" /><span>KS Agency<br /><small>Melbourne, Australia</small></span></a>
       <span id="lead-slot" className="lead-slot" aria-hidden="true" />
       <nav className="desktop-nav" aria-label="Main navigation">{nav.map(([label, id]) => <a key={id} href={`#${id}`}>{label}</a>)}</nav>
       <a className="button nav-contact" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>

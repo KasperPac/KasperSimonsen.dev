@@ -56,7 +56,12 @@ test("the chosen design: real work up top, a sketch per service, the example as 
   await expect(page.getByText("Start with a conversation.")).toHaveCount(0);
   // Buttons follow their ground: ink on yellow and white, yellow on ink.
   const background = (selector: string) => page.locator(selector).first().evaluate(element => getComputedStyle(element).backgroundColor);
-  const ink = await background("#contact"), yellow = await background(".agency-bar");
+  const ink = await background("#contact"), yellow = await background(".lead-tag");
+  // The top is white, and yellow sits only behind the answer.
+  const white = await background(".agency-bar");
+  expect(white).toBe("rgb(255, 255, 255)");
+  expect(await background(".lead")).toBe(white);
+  expect(yellow).not.toBe(white);
   expect(await background(".lead-cta")).toBe(ink);
   expect(await background(".nav-contact")).toBe(ink);
   expect(await background("#work .button")).toBe(ink);

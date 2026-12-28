@@ -4,6 +4,8 @@
 
 The agency pages now take their look from the [KS Agency design system](https://github.com/KasperPac/ks-design-system), installed as `ks-design-system`. Where the notes further down give colours, fonts or a use for yellow, they are history: the paper tones, `#f4bf2a`, IBM Plex Mono and the handwriting are gone. `app/(agency)/agency.css` and `agency/HeroDevices.tsx` take every brand colour from the package, and the logo files come from it too.
 
+Kasper chose the white top the same day, from white and yellow side by side, each with and without the headline in a speech block: white hero and header, yellow only behind the answer that changes, plain headline. The design system's website rules changed with it in 1.1.0.
+
 What the pages still do differently from the system. Leave these alone unless the task is to fix one, and don't copy them:
 
 - **Order:** websites come first in the hero and the services. The system leads with connected systems.
