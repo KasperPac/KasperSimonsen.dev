@@ -176,13 +176,13 @@ html{scroll-behavior:smooth;scroll-padding-top:30px}
 /* The hero. Static by default; [data-live] is the pinned version, set once the page is running. */
 :root{--bar-h:88px}
 html{scroll-padding-top:calc(var(--bar-h) + 20px)}
-.agency-bar{position:sticky;top:0;z-index:15;background:var(--yellow)}
+.agency-bar{position:sticky;top:0;z-index:15;background:var(--white);box-shadow:0 1px var(--mist)}
 .agency-header{min-height:var(--bar-h)}
-.lead-slot,.lead-fly,.lead-tag{padding:.02em .16em .07em;border-radius:var(--corner);background:var(--white);color:var(--ink);font-weight:700;letter-spacing:-.045em;line-height:1.1;white-space:nowrap}
+.lead-slot,.lead-fly,.lead-tag{padding:.02em .16em .07em;border-radius:var(--corner);background:var(--yellow);color:var(--ink);font-weight:700;letter-spacing:-.045em;line-height:1.1;white-space:nowrap}
 .lead-slot{flex-shrink:0;font-size:16px;opacity:0}
 .lead-slot:empty{display:none}
 .lead-fly{display:none;position:fixed;z-index:16;pointer-events:none}
-.lead{background:var(--yellow)}
+.lead{background:var(--white)}
 .lead-stage{position:relative;overflow-x:clip;--fw:min(600px,74vw);--fh:calc(var(--fw)*9/16 + 26px);--step:calc(var(--fw)*.96 + 24px)}
 .lead-text{display:grid;justify-items:center;padding:clamp(30px,8vh,84px) 20px 0;text-align:center}
 .lead h1{font-size:clamp(48px,10vh,80px);line-height:1;text-wrap:balance}
@@ -195,7 +195,7 @@ html{scroll-padding-top:calc(var(--bar-h) + 20px)}
 .lead[data-live] .lead-tag:after{content:"";display:inline-block;width:.055em;height:.8em;margin-left:.05em;background:var(--ink);vertical-align:-.05em;animation:lead-blink 1s steps(1) infinite}
 @keyframes lead-blink{50%{opacity:0}}
 .lead-pills button{display:grid;align-items:center;width:64px;min-height:44px;padding:0;border:0;background:none}
-.lead-pills span{display:block;height:6px;background:var(--white);overflow:hidden}
+.lead-pills span{display:block;height:6px;background:var(--mist);overflow:hidden}
 .lead-pills i{display:block;height:100%;background:var(--ink);transform-origin:100% 50%}
 .lead-pills [data-s=done] i,.lead:not([data-live]) .lead-pills [data-s=todo] i{transform:scaleX(0)}
 .lead[data-live] .lead-pills [data-s=on] i{animation:lead-drain var(--slide) linear forwards}
