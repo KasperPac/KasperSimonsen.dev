@@ -1,0 +1,48 @@
+/* Made from tokens.json by `npm run build`. Change tokens.json, not this file. */
+:root {
+  --ks-yellow: #ffc72c;
+  --ks-yellow-press: #e8af0c;
+  --ks-ink: #172b36;
+  --ks-ink-raised: #233c49;
+  --ks-white: #ffffff;
+  --ks-fog: #e9eff1;
+  --ks-mist: #c6d5db;
+  --ks-steel: #6f8d9c;
+  --ks-slate: #486b7d;
+  --ks-space-8: 8px;
+  --ks-space-16: 16px;
+  --ks-space-24: 24px;
+  --ks-space-32: 32px;
+  --ks-space-48: 48px;
+  --ks-space-64: 64px;
+  --ks-space-96: 96px;
+  --ks-radius-none: 0;
+  --ks-radius-block: 4px;
+  --ks-font-sans: "IBM Plex Sans", Helvetica, Arial, sans-serif;
+  --ks-type-picture-headline: 700 140px/1 var(--ks-font-sans);
+  --ks-tracking-picture-headline: -0.045em;
+  --ks-type-picture-speech: 700 112px/1 var(--ks-font-sans);
+  --ks-tracking-picture-speech: -0.045em;
+  --ks-type-picture-answer: 700 84px/1.1 var(--ks-font-sans);
+  --ks-tracking-picture-answer: -0.04em;
+  --ks-type-picture-label: 700 44px/1.1 var(--ks-font-sans);
+  --ks-tracking-picture-label: -0.03em;
+  --ks-type-picture-small: 500 36px/1.2 var(--ks-font-sans);
+  --ks-tracking-picture-small: normal;
+  --ks-type-headline: 700 104px/1.02 var(--ks-font-sans);
+  --ks-tracking-headline: -0.045em;
+  --ks-type-speech: 700 76px/1 var(--ks-font-sans);
+  --ks-tracking-speech: -0.045em;
+  --ks-type-section: 700 56px/1.05 var(--ks-font-sans);
+  --ks-tracking-section: -0.04em;
+  --ks-type-title: 700 32px/1.15 var(--ks-font-sans);
+  --ks-tracking-title: -0.03em;
+  --ks-type-lead: 400 22px/1.45 var(--ks-font-sans);
+  --ks-tracking-lead: -0.01em;
+  --ks-type-body: 400 18px/1.55 var(--ks-font-sans);
+  --ks-tracking-body: normal;
+  --ks-type-action: 500 17px/1.3 var(--ks-font-sans);
+  --ks-tracking-action: normal;
+  --ks-type-small: 400 15px/1.45 var(--ks-font-sans);
+  --ks-tracking-small: normal;
+}
