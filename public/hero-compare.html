@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex,nofollow"><title>Hero: white or yellow</title>
+<style>
+body{margin:0;padding:24px;background:#c6d5db;color:#172b36;font:500 17px/1.4 "IBM Plex Sans",system-ui,sans-serif}
+.row{display:flex;flex-wrap:wrap;gap:24px;margin-bottom:32px}
+figure{margin:0}figcaption{margin-bottom:8px}
+.box{overflow:hidden;background:#fff}
+iframe{border:0;display:block;transform-origin:0 0}
+</style></head><body>
+<div class="row" id="desktop"></div><div class="row" id="phone"></div>
+<script>
+// For comparing only. Both frames are this branch's /agency; the second gets the yellow ground of pull request 11 put back.
+const yellow = ".agency-bar,.lead{background:var(--yellow)!important;box-shadow:none!important}.lead-slot,.lead-fly,.lead-tag,.lead-pills span{background:var(--white)!important}";
+const add = (row, name, css, w, h, s) => {
+  const f = document.createElement("figure"), c = document.createElement("figcaption"), b = document.createElement("div"), i = document.createElement("iframe");
+  c.textContent = name; b.className = "box"; b.style.cssText = `width:${w*s}px;height:${h*s}px`;
+  i.width = w; i.height = h; i.style.transform = `scale(${s})`; i.title = name;
+  i.onload = () => { const e = i.contentDocument.createElement("style"); e.textContent = css; i.contentDocument.head.append(e); };
+  i.src = "/agency"; b.append(i); f.append(c, b); document.getElementById(row).append(f);
+};
+const only = new URLSearchParams(location.search).get("show");
+const wide = Math.min(1, (innerWidth - 72) / 2 / 1440);
+if (only !== "phone") { add("desktop", "White", "", 1440, 900, wide); add("desktop", "Yellow", yellow, 1440, 900, wide); }
+if (only !== "desktop") { add("phone", "White", "", 390, 844, 1); add("phone", "Yellow", yellow, 390, 844, 1); }
+</script></body></html>
