@@ -1,10 +1,18 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans, IBM_Plex_Mono, Caveat } from "next/font/google";
+import localFont from "next/font/local";
+import "ks-design-system/tokens.css";
 import "./agency.css";
 
-const sans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--agency-sans", display: "swap" });
-const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400"], variable: "--agency-mono", display: "swap" });
-const note = Caveat({ subsets: ["latin"], weight: ["400"], variable: "--agency-note", display: "swap" });
+// The design system's one typeface, in its three weights. No other weight is loaded, so don't ask for one in the CSS.
+const sans = localFont({
+  src: [
+    { path: "../../node_modules/ks-design-system/fonts/IBMPlexSans-Regular.woff2", weight: "400", style: "normal" },
+    { path: "../../node_modules/ks-design-system/fonts/IBMPlexSans-Medium.woff2", weight: "500", style: "normal" },
+    { path: "../../node_modules/ks-design-system/fonts/IBMPlexSans-Bold.woff2", weight: "700", style: "normal" },
+  ],
+  variable: "--agency-sans",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://kaspersimonsen.dev"),
@@ -14,5 +22,5 @@ export const metadata: Metadata = {
 };
 
 export default function AgencyLayout({ children }: { children: React.ReactNode }) {
-  return <html lang="en-AU" className={`${sans.variable} ${mono.variable} ${note.variable}`}><body className="agency">{children}</body></html>;
+  return <html lang="en-AU" className={sans.variable}><body className="agency">{children}</body></html>;
 }
