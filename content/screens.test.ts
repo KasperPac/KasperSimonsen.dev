@@ -30,7 +30,7 @@ function imageSize(src: string): [number, number] {
  * Screenshots taken before the monitor went 16:9, shown cropped (the 2:1 ones at the sides, the 16:10 one top and bottom)
  * until Kasper sends full-screen captures. Remove each one as its 16:9 capture arrives; nothing new joins this list.
  */
-const KNOWN_NOT_16_9 = new Set(["/reel/silio-dashboard.jpg"]); // Silio is being redesigned; retake it then
+const KNOWN_NOT_16_9 = new Set<string>([]); // none since Silio was retaken, 31 December 2026
 const RATIO = 16 / 9;
 
 describe("slides", () => {
@@ -75,13 +75,14 @@ describe("slides", () => {
     }
     expect(slides.at(-1)?.slug).toBe("pac-technologies");
   });
-  it("runs Pac Hub, Manuva (site, then the app twice), Silio, Marianne's Hair, then the Pac Technologies site", () => {
+  it("runs Pac Hub, Manuva (site, then the app twice), Silio twice, Marianne's Hair, then the Pac Technologies site", () => {
     expect(slides.map((s) => [s.slug ?? (s.href ? "href" : "none"), s.label, s.shot.src])).toEqual([
       ["pac-forge", "Pac Hub", "/reel/pac-hub.jpg"],
       ["manuva", "Manuva · site", "/reel/manuva-site.jpg"],
       ["manuva", "Manuva · bill of materials", "/reel/manuva-app-bom.jpg"],
       ["manuva", "Manuva · components", "/reel/manuva-app-components.jpg"],
-      ["silio", "Silio", "/reel/silio-dashboard.jpg"],
+      ["silio", "Silio · dashboard", "/reel/silio-dashboard.jpg"],
+      ["silio", "Silio · batch", "/reel/silio-batch.jpg"],
       ["mariannes-hair", "Marianne's Hair · site", "/reel/mariannes-hair-site-20261025.jpg"],
       ["pac-technologies", "Pac Technologies · site", "/reel/pac-tech-site.jpg"],
     ]);
