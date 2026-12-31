@@ -75,13 +75,14 @@ describe("slides", () => {
     }
     expect(slides.at(-1)?.slug).toBe("pac-technologies");
   });
-  it("runs Pac Hub, Manuva (site, then the app twice), Silio, Marianne's Hair, then the Pac Technologies site", () => {
+  it("runs Pac Hub, Manuva (site, then the app twice), Silio twice, Marianne's Hair, then the Pac Technologies site", () => {
     expect(slides.map((s) => [s.slug ?? (s.href ? "href" : "none"), s.label, s.shot.src])).toEqual([
       ["pac-forge", "Pac Hub", "/reel/pac-hub.jpg"],
       ["manuva", "Manuva · site", "/reel/manuva-site.jpg"],
       ["manuva", "Manuva · bill of materials", "/reel/manuva-app-bom.jpg"],
       ["manuva", "Manuva · components", "/reel/manuva-app-components.jpg"],
-      ["silio", "Silio", "/reel/silio-dashboard.jpg"],
+      ["silio", "Silio · dashboard", "/reel/silio-dashboard.jpg"],
+      ["silio", "Silio · batch", "/reel/silio-batch.jpg"],
       ["mariannes-hair", "Marianne's Hair · site", "/reel/mariannes-hair-site-20261025.jpg"],
       ["pac-technologies", "Pac Technologies · site", "/reel/pac-tech-site.jpg"],
     ]);

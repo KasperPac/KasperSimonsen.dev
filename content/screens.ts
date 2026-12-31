@@ -31,8 +31,13 @@ export const slides: Slide[] = [
   },
   {
     slug: "silio",
-    label: "Silio",
+    label: "Silio · dashboard",
     shot: { src: "/reel/silio-dashboard.jpg", alt: "Silio's dashboard: machine state, daily throughput, orders and hours at a glance" },
+  },
+  {
+    slug: "silio",
+    label: "Silio · batch",
+    shot: { src: "/reel/silio-batch.jpg", alt: "A batch in progress in Silio: completion by room, then each ingredient's target, actual weight and who approved it" },
   },
   {
     slug: "mariannes-hair",
