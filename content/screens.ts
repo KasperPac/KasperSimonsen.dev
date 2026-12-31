@@ -32,7 +32,7 @@ export const slides: Slide[] = [
   {
     slug: "silio",
     label: "Silio",
-    shot: { src: "/reel/silio-dashboard.jpg", alt: "Silio's dashboard: throughput, orders and hours at a glance" },
+    shot: { src: "/reel/silio-dashboard.jpg", alt: "Silio's dashboard: machine state, daily throughput, orders and hours at a glance" },
   },
   {
     slug: "mariannes-hair",
